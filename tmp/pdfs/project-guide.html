@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل شرح مشروع Mobile Company</title>
+<style>
+@page { size: A4; margin: 15mm 16mm 17mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #17263d; font-family: Arial, Tahoma, sans-serif; font-size: 10pt; line-height: 1.6; background: #fff; }
+.page { position: relative; min-height: 265mm; page-break-after: always; padding-bottom: 12mm; }
+.page:last-child { page-break-after: auto; }
+.cover { min-height: 265mm; display: flex; flex-direction: column; justify-content: center; }
+.eyebrow { color: #15847e; font-size: 10pt; font-weight: bold; letter-spacing: .5px; }
+h1 { font-size: 31pt; line-height: 1.3; color: #10233f; margin: 8mm 0 4mm; }
+h2 { font-size: 21pt; color: #10233f; margin: 0 0 5mm; border-bottom: 2px solid #21a69a; padding-bottom: 2mm; }
+h3 { color: #147d78; font-size: 12pt; margin: 4mm 0 1.5mm; }
+p { margin: 1.5mm 0 2mm; }
+ul, ol { margin: 1mm 0 2mm; padding-right: 6mm; }
+li { margin: 1mm 0; }
+.sub { color: #53657b; font-size: 13pt; max-width: 165mm; }
+.hero { background: linear-gradient(135deg, #10233f, #1b526b); color: white; border-radius: 5mm; padding: 9mm; margin-top: 11mm; }
+.hero strong { color: #9cf1df; }
+.hero p { color: #eef7ff; }
+.tag { display: inline-block; background: #e8f6f4; color: #126f6b; border-radius: 8mm; padding: 1mm 3mm; margin: 1mm; font-size: 9pt; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.card { border: 1px solid #dbe4ec; border-radius: 3mm; padding: 3.5mm; background: #fbfdff; break-inside: avoid; }
+.card h3 { margin-top: 0; }
+.callout { background: #fff7df; border-right: 3px solid #e9aa29; padding: 3mm 4mm; margin: 3mm 0; border-radius: 2mm; }
+.note { background: #eaf5ff; border-right: 3px solid #4588c7; padding: 3mm 4mm; margin: 3mm 0; border-radius: 2mm; }
+.flow { display:flex; align-items:stretch; gap:2mm; margin:3mm 0; }
+.flow div { flex:1; border:1px solid #b9d6d5; border-radius:2mm; background:#f1fbfa; text-align:center; padding:3mm 2mm; font-weight:bold; font-size:9pt; }
+.flow .arrow { flex:0 0 auto; align-self:center; border:0; background:none; color:#15847e; font-size:16pt; padding:0; }
+.code { direction:ltr; text-align:left; white-space:pre-wrap; background:#132239; color:#e8f3ff; border-radius:2mm; padding:3mm 4mm; font-family:Consolas, 'Courier New', monospace; font-size:8.4pt; line-height:1.45; margin:2mm 0; }
+.ltr { direction:ltr; unicode-bidi:embed; display:inline-block; font-family:Consolas, monospace; font-size:9pt; color:#314863; }
+table { width:100%; border-collapse:collapse; margin:2mm 0 3mm; font-size:9pt; }
+th { background:#173650; color:white; text-align:right; }
+th,td { border:1px solid #d2dce5; padding:2mm 2.5mm; vertical-align:top; }
+tr:nth-child(even) td { background:#f6f9fc; }
+.small { font-size:8.5pt; color:#53657b; }
+.footer { position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-between; color:#718198; font-size:8pt; border-top:1px solid #dbe4ec; padding-top:2mm; }
+.hero .flow div { color:#17304b; background:#e7f7f4; }
+.hero .flow .arrow { color:#9cf1df; background:transparent; }
+.page-no { direction:ltr; }
+.steps { counter-reset: step; list-style:none; padding:0; }
+.steps li { counter-increment:step; position:relative; padding:1mm 10mm 2mm 0; min-height:8mm; }
+.steps li:before { content:counter(step); position:absolute; right:0; top:0; width:7mm; height:7mm; border-radius:50%; background:#16877f; color:white; text-align:center; font-weight:bold; line-height:7mm; }
+.pillrow { margin:2mm 0; }
+.tight li { margin:.5mm 0; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="eyebrow">دليل مذاكرة ومناقشة المشروع</div>
+  <h1>Mobile Company<br>إدارة الموظفين والرواتب</h1>
+  <p class="sub">شرح عملي للمشروع: البيانات بدأت منين؟ بتعدّي على أي كود؟ بتتخزن فين؟ وإزاي الراتب بيتعرض ويتصدّر ويتبعت بالبريد.</p>
+  <div class="pillrow"><span class="tag">Laravel 13</span><span class="tag">PHP 8.3</span><span class="tag">MySQL حسب إعداد التشغيل المحلي</span><span class="tag">Blade + Bootstrap RTL</span></div>
+  <div class="hero">
+    <p><strong>الفكرة في سطر:</strong> المدير يدير بيانات الشركة والمستخدمين ويفتح شهر الرواتب، ومحرر الرواتب يسجل راتب كل موظف لهذا الشهر، وبعدها يستطيع المدير مراجعة الرواتب وتصديرها وإرسال بيان كل موظف عبر Queue.</p>
+    <div class="flow"><div>المستخدم / المتصفح</div><div class="arrow">←</div><div>Route + Middleware</div><div class="arrow">←</div><div>Controller</div><div class="arrow">←</div><div>Model / Database</div></div>
+    <div class="flow"><div>جدول الرواتب</div><div class="arrow">←</div><div>Job في Queue</div><div class="arrow">←</div><div>Mailable</div><div class="arrow">←</div><div>SMTP / Mailpit</div></div>
+  </div>
+  <p class="small" style="margin-top:9mm">نسخة الشرح مبنية على ملفات المشروع الحالية بتاريخ 27 نوفمبر 2026. الهدف أن تفهم الفكرة ومسار البيانات، لا أن تحفظ أسماء الملفات فقط.</p>
+  <div class="footer"><span>دليل مشروع إدارة شركة الموبايل</span><span class="page-no">01 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>1. المشروع بيعمل إيه؟</h2>
+  <p>هو تطبيق ويب داخلي لإدارة بيانات شركة وموظفيها ورواتبهم حسب الشهر. واجهته عربية باتجاه RTL، ومبنية بقوالب Blade مع Bootstrap RTL.</p>
+  <div class="grid">
+    <div class="card"><h3>بيانات الإدارة</h3><p>فروع، أقسام، وظائف، موظفون، وحسابات دخول بصلاحيات مختلفة.</p></div>
+    <div class="card"><h3>الرواتب</h3><p>فترة شهرية مفتوحة، ثم سجل راتب مستقل لكل موظف داخل هذه الفترة.</p></div>
+    <div class="card"><h3>التقارير والإرسال</h3><p>عرض راتب شهر، تنزيل CSV يفتحه Excel، وإرسال رسالة راتب لكل موظف لديه بريد.</p></div>
+    <div class="card"><h3>المكدس التقني</h3><p>Laravel 13.43، PHP 8.3، Eloquent ORM، MySQL في إعداد التشغيل الحالي، وQueue عبر قاعدة البيانات.</p></div>
+  </div>
+  <h3>يعني إيه MVC هنا؟</h3>
+  <table><tr><th>الجزء</th><th>وظيفته</th><th>مثال من المشروع</th></tr>
+    <tr><td>Route</td><td>يربط عنوان HTTP بالفعل المطلوب ويحدد من يسمح له.</td><td><span class="ltr">routes/web.php</span></td></tr>
+    <tr><td>Controller</td><td>يقرأ الطلب، يتحقق من المدخلات، ينفذ منطق العمل، ويعيد View أو Redirect أو ملفًا.</td><td><span class="ltr">SalaryMonthController</span></td></tr>
+    <tr><td>Model</td><td>يمثل سجل قاعدة البيانات والعلاقات بين الجداول.</td><td><span class="ltr">Employee, EmpSalary, SalaryMonth</span></td></tr>
+    <tr><td>View</td><td>واجهة HTML/Blade التي يراها المستخدم.</td><td><span class="ltr">resources/views/salary_months</span></td></tr>
+  </table>
+  <div class="note"><b>إجابة مناقشة:</b> فصلنا استقبال الطلب عن منطق البيانات وعن العرض. الـRoute يحدد المسار والصلاحية، والـController ينفذ العملية، والـModel يتعامل مع قاعدة البيانات، والـView تعرض النتيجة.</div>
+  <div class="footer"><span>من الصورة العامة إلى الملفات</span><span class="page-no">02 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>2. خريطة ملفات المشروع</h2>
+  <table><tr><th>المجلد / الملف</th><th>ماذا يوجد فيه؟</th><th>متى أرجع له؟</th></tr>
+    <tr><td><span class="ltr">routes/web.php</span></td><td>المسارات وأسماء Routes ومجموعات الصلاحيات.</td><td>لما تبحث عن عنوان الصفحة أو من يقدر يدخلها.</td></tr>
+    <tr><td><span class="ltr">app/Http/Controllers</span></td><td>منطق تسجيل الدخول ولوحات الإدارة والموظفين والرواتب.</td><td>لما تتبع ما يحدث بعد الضغط على زر.</td></tr>
+    <tr><td><span class="ltr">app/Models</span></td><td>تمثيل الجداول والعلاقات وحقول الإسناد الجماعي.</td><td>لما تعرف اسم الجدول أو علاقة البيانات.</td></tr>
+    <tr><td><span class="ltr">app/Http/Middleware/RoleMiddleware.php</span></td><td>التحقق من تسجيل الدخول، نشاط الحساب، والدور.</td><td>لما تراجع الحماية.</td></tr>
+    <tr><td><span class="ltr">app/Jobs</span> و <span class="ltr">app/Mail</span></td><td>العمل المؤجل ومحتوى البريد.</td><td>لما تتابع إرسال الراتب.</td></tr>
+    <tr><td><span class="ltr">resources/views</span></td><td>واجهات Blade بما فيها صفحات الموظفين والرواتب والبريد.</td><td>لما تعدل نصًا أو نموذجًا أو جدولًا.</td></tr>
+    <tr><td><span class="ltr">database/migrations</span></td><td>تاريخ إنشاء وتعديل بنية قاعدة البيانات.</td><td>لما تعرف كيف ظهر عمود أو جدول.</td></tr>
+    <tr><td><span class="ltr">config</span> و <span class="ltr">.env</span></td><td>إعدادات التشغيل مثل قاعدة البيانات والبريد والطابور.</td><td>لما تغير إعدادًا بيئيًا.</td></tr>
+  </table>
+  <h3>Controllers الأساسية</h3>
+  <div class="grid">
+    <div class="card"><b>AuthController</b><br>تسجيل دخول وخروج وفحص تفعيل المستخدم.</div>
+    <div class="card"><b>DashboardController</b><br>أعداد الموظفين والفروع والأقسام والوظائف والمستخدمين وآخر الرواتب.</div>
+    <div class="card"><b>Branch / Department / Job</b><br>عمليات الإضافة والعرض والتعديل والحذف لسجلات الإدارة.</div>
+    <div class="card"><b>EmployeeController</b><br>CRUD الموظفين والبريد والصورة وربط الفرع والقسم والوظيفة.</div>
+    <div class="card"><b>UserController</b><br>إدارة حسابات الدخول والأدوار وتفعيل الحساب.</div>
+    <div class="card"><b>SalaryMonthController</b><br>فتح الشهر، الرواتب، التصفية، التصدير، والإرسال.</div>
+  </div>
+  <div class="note"><b>ملفات مساندة:</b> <span class="ltr">layouts/app.blade.php</span> هو القالب المشترك والقائمة. <span class="ltr">TestController</span> يعيد نص اختبار بسيط ولا يظهر له Route في <span class="ltr">web.php</span>. ملفات الاختبار الموجودة هي عينات Laravel الأساسية، وليست اختبارات مخصصة لكل قواعد الرواتب.</div>
+  <div class="footer"><span>دليل الكود ومكان كل مسؤولية</span><span class="page-no">03 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>3. قاعدة البيانات والعلاقات</h2>
+  <p>الـMigration هو وصف قابل للتنفيذ لبنية قاعدة البيانات. Laravel يشغّلها بالتسلسل ويحفظ ما نُفذ في جدول <span class="ltr">migrations</span>.</p>
+  <div class="grid">
+    <div class="card"><h3>users</h3><p>حسابات الدخول: الاسم، بريد الحساب، كلمة المرور المشفرة، الدور، وهل الحساب فعال.</p></div>
+    <div class="card"><h3>employees</h3><p>بيانات الشخص الوظيفية: الاسم والهاتف والبريد الاختياري والصورة ومفاتيح الفرع والقسم والوظيفة.</p></div>
+    <div class="card"><h3>branches / departments / company_jobs</h3><p>جداول مرجعية لتنظيم الموظفين. الوظيفة في هذا التصميم لا ترتبط مباشرة بالقسم.</p></div>
+    <div class="card"><h3>salary_months</h3><p>فترة الرواتب: <span class="ltr">month_name</span> مثل <span class="ltr">nov-2026</span>، وحقل <span class="ltr">opened</span>.</p></div>
+    <div class="card"><h3>emp_salaries</h3><p>مبلغ راتب موظف في فترة محددة، مع <span class="ltr">emp_id</span> و<span class="ltr">salary_month_id</span>.</p></div>
+    <div class="card"><h3>jobs / failed_jobs</h3><p>تخزين مهام الطابور والمهام التي فشلت؛ الجدول الأول يُستخدم مع اتصال Queue من نوع database.</p></div>
+  </div>
+  <div class="flow"><div>Employee<br>موظف واحد</div><div class="arrow">←</div><div>EmpSalary<br>عدة سجلات رواتب</div><div class="arrow">→</div><div>SalaryMonth<br>فترة شهرية</div></div>
+  <p>في <span class="ltr">Employee</span> العلاقة <span class="ltr">empSalaries()</span> من نوع <span class="ltr">hasMany</span>. وفي <span class="ltr">EmpSalary</span> العلاقتان <span class="ltr">employee()</span> و<span class="ltr">salaryMonth()</span> من نوع <span class="ltr">belongsTo</span>. لكل موظف راتب واحد كحد أقصى داخل الشهر، ويضمن ذلك قيد فريد على <span class="ltr">emp_id + salary_month_id</span>.</p>
+  <h3>كيف وصل التصميم الحالي؟</h3>
+  <ol class="tight">
+    <li>كانت هناك جداول أولية للرواتب بفترة/شهر وحقول أساسية.</li>
+    <li>Migration إعادة الهيكلة <span class="ltr">2026_11_23_192808_refactor_salary_month_tables</span> نقل الفترات إلى <span class="ltr">salary_months</span> والرواتب إلى <span class="ltr">emp_salaries</span>.</li>
+    <li>Migration <span class="ltr">2026_11_23_000002</span> حذف الراتب الثابت من الموظف؛ الراتب صار مرتبطًا بالشهر، وهذا يسمح بتغيره من شهر لآخر.</li>
+    <li>Migration <span class="ltr">2026_11_27_083051_add_email_to_employees_table</span> أضاف بريد الموظف بشكل nullable.</li>
+  </ol>
+  <div class="callout"><b>تمييز مهم:</b> بريد <span class="ltr">users.email</span> لتسجيل دخول مدير/محرر الرواتب. بريد <span class="ltr">employees.email</span> هو وجهة رسالة راتب الموظف. هما سجلان وغرضان منفصلان.</div>
+  <div class="footer"><span>البيانات والعلاقات وتاريخ التغيير</span><span class="page-no">04 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>4. الصلاحيات ومسار الـRoutes</h2>
+  <p>المسارات معرفة في <span class="ltr">routes/web.php</span>. كل مسار يربط HTTP method وURL بـController method ويسمى باسم ثابت لاستخدام <span class="ltr">route()</span> في Blade.</p>
+  <table><tr><th>الدور</th><th>المسموح به</th><th>أمثلة Route</th></tr>
+    <tr><td><b>admin</b></td><td>لوحة التحكم، إدارة الفروع والأقسام والوظائف والموظفين والمستخدمين، فتح شهر الرواتب، عرض وتصدير وإرسال رواتب الشهر.</td><td><span class="ltr">branches.*</span>, <span class="ltr">employees.*</span>, <span class="ltr">salary_months.open/export/email</span></td></tr>
+    <tr><td><b>salaryEditor</b></td><td>لوحة التحكم، عرض الرواتب، البحث وإضافة/تعديل/حذف رواتب الشهر المفتوح.</td><td><span class="ltr">salary_months.index/search/store/update/destroy</span></td></tr>
+    <tr><td><b>none</b></td><td>لا يملك دخولًا لمسارات الإدارة.</td><td>يرفضه Middleware عند طلب صفحة محمية.</td></tr>
+  </table>
+  <h3>طبقتان للتحقق</h3>
+  <ol class="steps">
+    <li>المصادقة <span class="ltr">auth</span>: هل المستخدم سجل الدخول؟</li>
+    <li>Middleware <span class="ltr">role:admin,salaryEditor</span>: هل دوره ضمن الأدوار المسموح بها؟</li>
+    <li>في <span class="ltr">RoleMiddleware</span> يفحص أيضًا أن الحساب فعال، وإلا يسجل خروجه.</li>
+    <li>Controller يكرر قواعد العمل المهمة، مثل منع تعديل راتب شهر مغلق.</li>
+  </ol>
+  <div class="code">Route::get('/salary-month', [SalaryMonthController::class, 'index'])
+    ->middleware(['auth', 'role:admin,salaryEditor'])
+    ->name('salary_months.index');</div>
+  <p>السطر يعني: طلب GET للمسار <span class="ltr">/salary-month</span> يستدعي <span class="ltr">index</span>، ولا يمر إلا لمستخدم مسجل دخوله ودوره admin أو salaryEditor.</p>
+  <div class="note">عند إنشاء مسار جديد: اختر method مناسبًا، اسمًا ثابتًا، Controller method، ومجموعة Middleware. ثم في واجهة Blade استخدم الاسم مثل <span class="ltr">route('salary_months.index')</span> بدل كتابة URL يدويًا.</div>
+  <div class="footer"><span>من يقدر يعمل إيه؟</span><span class="page-no">05 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>5. تسجيل الدخول وعمليات الإدارة</h2>
+  <h3>تسجيل الدخول</h3>
+  <p><span class="ltr">AuthController@login</span> يتحقق من شكل البريد ووجود كلمة المرور، ثم <span class="ltr">Auth::attempt</span> يفحص بيانات المستخدم. إذا الحساب غير فعال يتم تسجيل خروجه. عند النجاح يتجدد session ID، ثم يحول المستخدم إلى لوحة التحكم.</p>
+  <h3>عمليات CRUD</h3>
+  <p>CRUD اختصار Create, Read, Update, Delete. نمط متكرر في Controller:</p>
+  <div class="flow"><div>index<br>عرض القائمة</div><div class="arrow">←</div><div>create / edit<br>إظهار النموذج</div><div class="arrow">←</div><div>store / update<br>تحقق ثم حفظ</div><div class="arrow">←</div><div>destroy<br>حذف</div></div>
+  <p>صفحات الفروع والأقسام والوظائف والمستخدمين تتبع هذا الأسلوب. التحقق في Controller يحصل قبل الحفظ: مثل <span class="ltr">required</span> و<span class="ltr">email</span> و<span class="ltr">exists</span> و<span class="ltr">unique</span>.</p>
+  <h3>الموظف والبريد والصورة</h3>
+  <p>في <span class="ltr">EmployeeController@store/update</span> البريد اختياري لكنه إذا أُدخل يجب أن يكون بريدًا صالحًا. الحفظ إلى نموذج <span class="ltr">Employee</span> يحتاج وجود الحقل في <span class="ltr">$fillable</span>. الصورة تحفظ على disk اسمه public، ومسار الصورة يرجع للمشاهدة عبر Storage.</p>
+  <div class="code">'email' => 'nullable|email|max:255',
+'branch_id' => 'required|exists:branches,id',
+'job_id' => 'required|exists:company_jobs,id',</div>
+  <p><span class="ltr">nullable</span> تسمح بترك البريد فارغًا، و<span class="ltr">email</span> تفحص الصيغة، و<span class="ltr">exists</span> تمنع اختيار فرع أو وظيفة غير موجودة.</p>
+  <div class="callout">لو سُئلت: لماذا يحتاج Employee إلى بريد؟ لأن Mailable يرسل إلى عنوان الموظف، وليس بريد حساب المدير. Migration أضاف العمود، Model يسمح بحفظه، Controller يتحقق منه، وBlade يوفر حقل الإدخال.</div>
+  <div class="footer"><span>المصادقة وإدارة بيانات الشركة</span><span class="page-no">06 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>6. دورة الراتب الشهري</h2>
+  <p>الفترة الشهرية ليست الراتب نفسه. سجل <span class="ltr">SalaryMonth</span> يمثل الشهر، وسجل <span class="ltr">EmpSalary</span> يمثل راتب موظف داخل ذلك الشهر.</p>
+  <ol class="steps">
+    <li><b>المدير يفتح فترة:</b> يرسل الشهر والسنة إلى <span class="ltr">openMonth</span>.</li>
+    <li><b>التحقق:</b> الشهر رقم من 1 إلى 12، والسنة بين 2000 و2100.</li>
+    <li><b>تكوين الاسم:</b> Carbon ينتج صيغة مثل <span class="ltr">nov-2026</span>.</li>
+    <li><b>حصرية الفترة المفتوحة:</b> يغلق الفترات السابقة ثم ينشئ/يفتح الشهر المطلوب بـ<span class="ltr">updateOrCreate</span>.</li>
+    <li><b>المحرر يبحث:</b> يمكنه التصفية بالفرع والقسم والوظيفة والاسم، أو الموظفين الذين لم يسجل لهم راتب هذا الشهر.</li>
+    <li><b>حفظ الراتب:</b> <span class="ltr">bulkUpdate</span> يحفظ عدة مبالغ، أو <span class="ltr">store</span> يحفظ موظفًا واحدًا.</li>
+    <li><b>مراجعة أو تعديل:</b> لا يسمح Controller بالتعديل والحذف إلا إذا كانت الفترة ما زالت مفتوحة.</li>
+  </ol>
+  <h3>لماذا updateOrCreate؟</h3>
+  <p>البحث بمفتاح الموظف والشهر ثم تحديث السجل إن وجد أو إنشاءه إن لم يوجد. هذا يدعم حفظًا متكررًا بدون إنشاء تكرارات. وهناك قيد unique في قاعدة البيانات كحماية إضافية.</p>
+  <div class="code">EmpSalary::updateOrCreate(
+    ['emp_id' => $employeeId, 'salary_month_id' => $openMonth->id],
+    ['salary_amount' => $amount]
+);</div>
+  <h3>أين توجد الواجهة والمنطق؟</h3>
+  <p><span class="ltr">SalaryMonthController</span> ينفذ القواعد. <span class="ltr">salary_months/search.blade.php</span> تبحث وتدخل عدة رواتب. <span class="ltr">create.blade.php</span> و<span class="ltr">edit.blade.php</span> للإضافة والتعديل الفرديين. <span class="ltr">index.blade.php</span> يعرض الرواتب حسب الشهر.</p>
+  <div class="note">سجل الراتب يحتوي مبلغًا وحيدًا <span class="ltr">salary_amount</span>؛ لا يوجد في الموديل الحالي حساب bonus أو deduction. الراتب في كل شهر قيمة محفوظة منفصلة.</div>
+  <div class="footer"><span>من فتح الشهر حتى حفظ المبلغ</span><span class="page-no">07 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>7. عرض الشهر والتصدير إلى Excel</h2>
+  <h3>عرض راتب شهر</h3>
+  <p><span class="ltr">SalaryMonthController@index</span> يحمل قائمة الأشهر، ويختار الشهر الذي أرسله المستخدم. إن لم يرسل اختيارًا يستخدم الشهر المفتوح، وإلا أحدث شهر موجود. ثم يبحث عن رواتب هذا الشهر مع تحميل الموظف والفترة.</p>
+  <div class="code">EmpSalary::with(['employee', 'salaryMonth'])
+  ->where('salary_month_id', $selectedMonthId)
+  ->orderBy('id')->get();</div>
+  <p><span class="ltr">with</span> تحميل مسبق للعلاقات حتى تعرض الصفحة اسم الموظف واسم الشهر بكفاءة. تسمى هذه العلاقات Eloquent Relationships.</p>
+  <h3>التصدير</h3>
+  <ol class="steps">
+    <li>زر التصدير يرسل <span class="ltr">month_id</span> إلى Route محمي بدور admin.</li>
+    <li>Controller يتحقق أن الشهر موجود ثم يجلب رواتبه مع الموظفين.</li>
+    <li>يبني استجابة تنزيل متدفقة باستخدام <span class="ltr">streamDownload</span> بدل إنشاء ملف مؤقت على السيرفر.</li>
+    <li>يكتب عمودين: <span class="ltr">Employee Full Name</span> و<span class="ltr">Salary</span>.</li>
+  </ol>
+  <div class="code">fwrite($output, "\xEF\xBB\xBF");
+fputcsv($output, ['Employee Full Name', 'Salary']);
+fputcsv($output, [$employeeName, $salaryAmount]);</div>
+  <div class="callout"><b>دقة فنية:</b> الناتج الحالي ملف CSV بامتداد <span class="ltr">.csv</span> مع BOM لتتعرف برامج الجداول على UTF-8. Excel يفتحه مباشرة، لكنه ليس ملف <span class="ltr">.xlsx</span> أصليًا. لا توجد مكتبة Excel مضافة للمشروع.</div>
+  <p>التصدير الحالي يحتوي الاسم والمبلغ فقط كما طلبت الميزة، واسم الملف يتضمن فترة الرواتب، مثل <span class="ltr">salaries-nov-2026.csv</span>.</p>
+  <div class="footer"><span>القراءة والتصدير</span><span class="page-no">08 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>8. البريد الإلكتروني والـQueue</h2>
+  <p>إرسال البريد قد يأخذ وقتًا أو يفشل بسبب شبكة/SMTP؛ لذلك لا يجعل طلب صفحة المدير ينتظر كل رسالة. نخزن مهمة الإرسال في Queue ثم يعالجها Worker.</p>
+  <div class="flow"><div>زر إرسال الشهر</div><div class="arrow">←</div><div>emailMonth()<br>تحقق + توزيع</div><div class="arrow">←</div><div>jobs table<br>المهمة منتظرة</div><div class="arrow">←</div><div>queue:work</div></div>
+  <div class="flow"><div>Job<br>يجلب الراتب</div><div class="arrow">←</div><div>Mailable<br>يبني الموضوع والمحتوى</div><div class="arrow">←</div><div>SMTP</div><div class="arrow">←</div><div>Mailpit / صندوق البريد</div></div>
+  <h3>المسؤولية في الكود</h3>
+  <table><tr><th>الملف</th><th>المسؤولية</th></tr>
+    <tr><td><span class="ltr">SalaryMonthController@emailMonth</span></td><td>يفحص الشهر، يجلب رواتبه، يتجاوز الموظف بلا بريد، ويعمل dispatch لمهمة لكل راتب لديه بريد.</td></tr>
+    <tr><td><span class="ltr">SendEmployeeMonthlySalaryEmail</span></td><td>Job implements <span class="ltr">ShouldQueue</span>. يخزن ID الراتب؛ عند التنفيذ يعيد جلب الراتب والموظف والشهر.</td></tr>
+    <tr><td><span class="ltr">EmployeeMonthlySalaryMail</span></td><td>يحدد subject وبيانات قالب Markdown: اسم الموظف، المبلغ، واسم الشهر.</td></tr>
+    <tr><td><span class="ltr">resources/views/mail/employee-monthly-salary.blade.php</span></td><td>نص البريد الفعلي الذي يصل للمستلم.</td></tr>
+  </table>
+  <div class="code">SendEmployeeMonthlySalaryEmail::dispatch($salary->id);
+// داخل Job:
+Mail::to($employee->email)->send($mail);</div>
+  <p><span class="ltr">dispatch</span> لا يعني أن الرسالة وصلت فورًا. مع <span class="ltr">QUEUE_CONNECTION=database</span> يضيف Laravel المهمة إلى جدول <span class="ltr">jobs</span>. الأمر <span class="ltr">php artisan queue:work</span> يسحبها وينفذها. لو تعطل التنفيذ تُسجل في <span class="ltr">failed_jobs</span> وفق إعداد Laravel.</p>
+  <div class="note">العنوان الوهمي <span class="ltr">@example.test</span> مخصص للاختبار ولا يمثل بريد موظف حقيقي. في البيئة الحالية أرسلنا رواتب نوفمبر التجريبية إلى Mailpit وتأكدنا من ظهور 6 رسائل.</div>
+  <div class="footer"><span>من نقرة الإرسال إلى الرسالة</span><span class="page-no">09 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>9. تشغيل واختبار Mailpit محليًا</h2>
+  <h3>إعدادات البريد والـQueue</h3>
+  <p>ملف <span class="ltr">.env</span> يحمل إعدادات البيئة. الإعداد المحلي الحالي موجه إلى SMTP الخاص بـMailpit:</p>
+  <div class="code">MAIL_MAILER=smtp
+MAIL_HOST=127.0.0.1
+MAIL_PORT=1025
+QUEUE_CONNECTION=database</div>
+  <p>منفذ SMTP الافتراضي في Mailpit هو 1025. واجهة مشاهدة الرسائل هي 8025، وهي ليست منفذ الإرسال الذي يستعمله Laravel.</p>
+  <h3>خطوات تجربة يدوية من الواجهة</h3>
+  <ol class="steps">
+    <li>شغّل التطبيق وسجل الدخول بحساب admin.</li>
+    <li>افتح الموظفين وتأكد أن كل موظف مستحق له بريد في عمود البريد.</li>
+    <li>افتح الرواتب واختر الشهر الذي لديه رواتب محفوظة.</li>
+    <li>اضغط إرسال الرواتب بالبريد؛ الرسائل توضع في Queue.</li>
+    <li>في نافذة Terminal ثانية شغّل <span class="ltr">php artisan queue:work</span>.</li>
+    <li>افتح <span class="ltr">http://localhost:8025</span> وستظهر الرسائل التجريبية.</li>
+  </ol>
+  <div class="card"><h3>أوامر مفيدة</h3><div class="code">php artisan about
+php artisan route:list --path=salary-month
+php artisan migrate:status
+php artisan queue:work
+php artisan queue:failed</div></div>
+  <h3>لو الرسائل لا تظهر</h3>
+  <ul class="tight">
+    <li>افحص وجود البريد على سجل الموظف، وليس فقط على حساب المستخدم في users.</li>
+    <li>تأكد أن الشهر المختار يحتوي على سجلات في <span class="ltr">emp_salaries</span>.</li>
+    <li>تأكد أن Mailpit يعمل وأن 1025 هو منفذ SMTP و8025 واجهة العرض.</li>
+    <li>بعد تعديل <span class="ltr">.env</span> نفذ <span class="ltr">php artisan config:clear</span>.</li>
+    <li>شغل Worker؛ Queue قاعدة البيانات تحتاج مستهلكًا يعالج جدول jobs.</li>
+  </ul>
+  <div class="callout">في قاعدة التطوير الحالية استُخدمت عناوين شكلها <span class="ltr">employee{id}@example.test</span>، وهي بيانات اختبار فقط. لا تستخدمها في إرسال إنتاجي.</div>
+  <div class="footer"><span>تشغيل المشروع وتجربة البريد</span><span class="page-no">10 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>10. أسئلة مناقشة وإجابات مختصرة</h2>
+  <h3>1) ما الفرق بين User وEmployee؟</h3><p>الـUser حساب يسجل الدخول وله دور وحالة تفعيل. الـEmployee شخص وبيانات وظيفية ويتلقى راتبًا. الموظف لا يحتاج بالضرورة حساب دخول.</p>
+  <h3>2) لماذا فصلتم SalaryMonth عن EmpSalary؟</h3><p>لأن الشهر فترة مشتركة تضم رواتب عدة موظفين. الفصل يقلل تكرار بيانات الشهر ويربط عدة رواتب بفترة واحدة.</p>
+  <h3>3) كيف تمنعون راتبين لنفس الموظف بنفس الشهر؟</h3><p>هناك تحقق unique في إدخال راتب واحد، واستخدام updateOrCreate في الإدخال الجماعي، وقيد unique مركب في قاعدة البيانات.</p>
+  <h3>4) كيف تمنعون محرر الرواتب من إدارة المستخدمين؟</h3><p>مسارات الإدارة داخل مجموعة role:admin، بينما مسارات تحرير الرواتب داخل role:salaryEditor. والـMiddleware يرفض الدور غير المطابق بـ403.</p>
+  <h3>5) ما الفرق بين dispatch وsend؟</h3><p>dispatch يضع Job في Queue ليعمل لاحقًا. send يرسل Mailable عبر Mail transport، وهو ما يحدث داخل Job بعد استدعاء Worker.</p>
+  <h3>6) لماذا نخزن ID الراتب في Job؟</h3><p>الـJob يحمل مرجعًا صغيرًا ثم يعيد تحميل بيانات الموظف والشهر وقت التنفيذ. هذا يجعله أبسط ويجنب وضع بيانات كثيرة داخل Queue payload.</p>
+  <h3>7) ماذا يحدث إذا لم يكن للموظف بريد؟</h3><p>Controller لا يعمل dispatch لهذا الراتب، ويعرض رسالة أن لا موظفين لديهم بريد إذا لم يجد أي مستلمين للشهر.</p>
+  <h3>8) هل التصدير XLSX؟</h3><p>لا؛ التصدير الحالي CSV متوافق مع Excel. هذا واضح في اسم الملف والزر. XLSX يحتاج تنسيقًا أو مكتبة مخصصة.</p>
+  <h3>9) لماذا نستخدم Validation؟</h3><p>لحماية البيانات قبل الكتابة، مثل التأكد من البريد والراتب، ووجود الموظف والشهر، وأن المبلغ رقم غير سالب.</p>
+  <h3>10) ما وظيفة Migration؟</h3><p>هي نسخة مهيكلة من تغيير الـSchema؛ تحفظ تاريخ التعديل، ويمكن تشغيلها على قاعدة جديدة أو بيئة أخرى بنفس الترتيب.</p>
+  <div class="footer"><span>تدرب على شرح السبب ومسار التنفيذ</span><span class="page-no">11 / 12</span></div>
+</section>
+
+<section class="page">
+  <h2>11. طريقة شرح المشروع في دقيقتين</h2>
+  <div class="hero">
+    <p>«المشروع نظام ويب لإدارة شركة وموظفيها ورواتبها باستخدام Laravel وPHP. عندنا مستخدمون بأدوار admin وsalaryEditor، ونحمي المسارات بـauth وRoleMiddleware. المدير يدير الفروع والأقسام والوظائف والموظفين والمستخدمين، ويفتح فترة شهرية. محرر الرواتب يسجل رواتب موظفي الشهر المفتوح، والرواتب محفوظة في جدول emp_salaries المرتبط بالموظفين وبفترة salary_months.</p>
+    <p>صفحة الرواتب تستقبل month_id، والـController يقرأ سجلات الشهر مع علاقات الموظف والفترة ثم يرسلها إلى Blade. المدير يستطيع تنزيل CSV يفتحه Excel. وللبريد، كل راتب لديه موظف بعنوان email يعمل له Controller dispatch لـJob. الـWorker يعالج Job، يحمّل بيانات الراتب، ثم يبني Mailable ويبعثه عبر SMTP. في التطوير ربطنا SMTP بـMailpit، لذلك أستطيع رؤية الرسائل في الواجهة المحلية دون إرسالها إلى عناوين حقيقية.»</p>
+  </div>
+  <h3>خمس نقاط لازم تكون حافظها بالفهم</h3>
+  <ol class="steps">
+    <li><b>البريد نوعان:</b> users للدخول، employees لتسلم بيان الراتب.</li>
+    <li><b>الراتب ليس على employee:</b> هو مبلغ داخل emp_salaries مربوط بشهر.</li>
+    <li><b>المسار يحدد من يستطيع الوصول:</b> Middleware قبل تنفيذ Controller.</li>
+    <li><b>Queue غير Mail:</b> الـQueue تؤجل التنفيذ؛ Mailable يحدد محتوى الرسالة؛ SMTP ينقلها.</li>
+    <li><b>التصدير CSV:</b> يفتح في Excel لكنه ليس XLSX أصليًا.</li>
+  </ol>
+  <h3>قاموس صغير</h3>
+  <table><tr><th>مصطلح</th><th>معناه في المشروع</th></tr>
+    <tr><td>ORM / Eloquent</td><td>طريقة Laravel للتعامل مع الجداول كسجلات وعلاقات PHP.</td></tr>
+    <tr><td>Validation</td><td>قواعد فحص المدخلات قبل الحفظ.</td></tr>
+    <tr><td>Middleware</td><td>طبقة تفحص الطلب قبل وصوله للـController.</td></tr>
+    <tr><td>Migration</td><td>نسخة تنفيذية لتغيير قاعدة البيانات.</td></tr>
+    <tr><td>Queue / Worker</td><td>قائمة أعمال مؤجلة / عملية تقرأ القائمة وتنفذ مهامها.</td></tr>
+    <tr><td>Mailable</td><td>كلاس يجمع عنوان البريد وبيانات القالب ومحتواه.</td></tr>
+  </table>
+  <p class="small">استخدم أسماء الملفات المذكورة في هذا الدليل للرجوع إلى المصدر. اقرأ الدالة المرتبطة بالسؤال، ثم اشرح: ما البيانات الداخلة؟ ما التحقق؟ ما الجدول أو الخدمة المستهدفة؟ وما النتيجة التي يراها المستخدم؟</p>
+  <div class="footer"><span>بالتوفيق في المناقشة</span><span class="page-no">12 / 12</span></div>
+</section>
+</body>
+</html>
